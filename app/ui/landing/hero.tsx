@@ -20,7 +20,7 @@ export default function Hero() {
         </div>
         <div className="mx-auto max-w-2xl py-32 sm:py-28 lg:py-36">
           <div className="text-center">
-            <h2 className="text-base font-semibold leading-7 text-indigo-600">
+            <h2 className=" font-semibold text-xl tracking-tight text-indigo-600">
               Ahorra tiempo y dinero en el
             </h2>
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl">
