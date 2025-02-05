@@ -45,13 +45,13 @@ const Details = () => {
           </p>
         </div>
         <br />
-        <div className="mb-32 grid text-center lg:mb-0 lg:w-full lg:max-w-10xl lg:grid-cols-4 lg:text-left">
+        <div className="mb-32 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:text-left">
           {features.map((feature) => (
             <div
               key={feature.name}
-              className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
+              className="group rounded-lg border border-transparent px-5 py-6 transition-all duration-300 ease-in-out transform hover:scale-105 hover:opacity-90 hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-200 hover:dark:bg-neutral-800/30"
             >
-              <feature.icon className="w-8 h-8 md:w-6left-1 top-1  text-indigo-600" />
+              <feature.icon className="w-8 h-8 md:w-6 left-1 top-1 text-indigo-600" />
               <h2 className="inline mb-3 text-2xl font-semibold">
                 {feature.name}
               </h2>

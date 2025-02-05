@@ -75,7 +75,7 @@ export default function Blog() {
                 </time>
                 <a
                   href={post.category.href}
-                  className="relative z-10 rounded-full px-3 py-1.5 font-medium hover:bg-gray-700 hover:text-color-white"
+                  className="relative z-10 rounded-full px-3 py-1.5 font-medium hover:bg-gray-700 hover:text-color-white "
                 >
                   {post.category.title}
                 </a>
