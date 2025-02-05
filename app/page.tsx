@@ -2,6 +2,7 @@ import Hero from "./ui/landing/hero";
 import Navigation from "./ui/landing/navigationbar";
 import Details from "./ui/landing/details";
 import Blog from "./ui/landing/blog";
+import Features from "./ui/landing/features";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
         <Hero />
       </main>
       <Details />
+      <Features />
       <Blog />
       <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
         <h1>Footer</h1>

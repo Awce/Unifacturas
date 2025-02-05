@@ -3,49 +3,49 @@ import Image from "next/image";
 const posts = [
   {
     id: 1,
-    title: "Boost your conversion rate",
-    href: "#",
+    title: "¿Qué es la Facturación Electrónica 4.0 en México?",
+    href: "/cfdi-4-0",
     description:
-      "Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.",
+      "La versión 4.0 del CFDI (Comprobante Fiscal Digital por Internet) es el estándar actual de facturación en México. Implementada por el SAT, esta versión introduce nuevos requisitos como la obligatoriedad de incluir el régimen fiscal del receptor y su código postal. Además, busca mayor precisión en la validación de datos y mejor control fiscal. Si aún emites facturas en versiones anteriores, es momento de actualizarte para evitar problemas con el SAT. ¿Ya estás listo para la transición? ",
     date: "Mar 16, 2020",
     datetime: "2020-03-16",
-    category: { title: "Marketing", href: "#" },
+    category: { title: "CFDi 4.0", href: "/cfdi" },
     author: {
       name: "Raul Hernandez",
       role: "Unifacturas Co-Founder / CTO",
-      href: "#",
+      href: "/awce",
       imageUrl: "/yo.png",
     },
   },
   {
     id: 2,
-    title: "Boost your conversion rate",
-    href: "#",
+    title: "CFDI 4.0: ¿Cuáles son los principales cambios?",
+    href: "/cambios-cfdi-4-0",
     description:
-      "Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.",
+      "La versión 4.0 del CFDI trae cambios clave que debes conocer:\n✅ RFC y nombre del receptor: Deben coincidir exactamente con los datos registrados en el SAT.\n✅ Régimen fiscal y código postal: Ahora son obligatorios para emitir la factura.\n✅ Motivo de cancelación: Todas las facturas canceladas deben incluir un motivo válido.\n✅ Mayor validación de datos: Se reducen los errores gracias a verificaciones más estrictas.\n\nCumplir con estos cambios es crucial para evitar rechazos en tus facturas. ¿Tu negocio ya está preparado?",
     date: "Mar 16, 2020",
     datetime: "2020-03-16",
-    category: { title: "Marketing", href: "#" },
+    category: { title: "CFDI 4.0", href: "/cfdi" },
     author: {
       name: "Raul Hernandez",
       role: "Unifacturas Co-Founder / CTO",
-      href: "#",
+      href: "/awce",
       imageUrl: "/yo.png",
     },
   },
   {
     id: 3,
-    title: "Boost your conversion rate",
-    href: "#",
+    title: "¿Cómo evitar errores al emitir CFDI 4.0?",
+    href: "/errores-cfdi-4-0",
     description:
       "Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.",
     date: "Mar 16, 2020",
     datetime: "2020-03-16",
-    category: { title: "Marketing", href: "#" },
+    category: { title: "CFDI 4.0", href: "/cfdi" },
     author: {
       name: "Unifacturas Team",
       role: "Unifacturas Marketing Team",
-      href: "#",
+      href: "/acerca",
       imageUrl: "/isologoround.png",
     },
   },
@@ -75,7 +75,7 @@ export default function Blog() {
                 </time>
                 <a
                   href={post.category.href}
-                  className="relative z-10 rounded-full px-3 py-1.5 font-medium hover:bg-gray-700"
+                  className="relative z-10 rounded-full px-3 py-1.5 font-medium hover:bg-gray-700 hover:text-color-white"
                 >
                   {post.category.title}
                 </a>
