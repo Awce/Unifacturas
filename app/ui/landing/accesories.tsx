@@ -1,34 +1,34 @@
 import {
-  ArrowPathIcon,
-  CloudArrowUpIcon,
-  FingerPrintIcon,
-  LockClosedIcon,
-} from "@heroicons/react/24/outline";
+  HiOutlineTruck,
+  HiOutlineTicket,
+  HiOutlineReceiptTax,
+  HiOutlineReceiptRefund,
+} from "react-icons/hi";
 
 const features = [
   {
-    name: "Push to deploy",
+    name: "Remisiones de venta",
     description:
-      "Morbi viverra dui mi arcu sed. Tellus semper adipiscing suspendisse semper morbi. Odio urna massa nunc massa.",
-    icon: CloudArrowUpIcon,
+      "Crea recibos por todas tus ventas y factura fácilmente sólo los que necesites.",
+    icon: HiOutlineTicket,
   },
   {
-    name: "SSL certificates",
+    name: "Nota de crédito",
     description:
-      "Sit quis amet rutrum tellus ullamcorper ultricies libero dolor eget. Sem sodales gravida quam turpis enim lacus amet.",
-    icon: LockClosedIcon,
+      "Emite comprobantes fiscales para amparar descuentos y devoluciones.",
+    icon: HiOutlineReceiptTax,
   },
   {
-    name: "Simple queues",
+    name: "Complemento de pago",
     description:
-      "Quisque est vel vulputate cursus. Risus proin diam nunc commodo. Lobortis auctor congue commodo diam neque.",
-    icon: ArrowPathIcon,
+      "Genera comprobantes fiscales y registra pagos parciales o totales.",
+    icon: HiOutlineReceiptRefund,
   },
   {
-    name: "Advanced security",
+    name: "Complemento Carta porte",
     description:
-      "Arcu egestas dolor vel iaculis in ipsum mauris. Tincidunt mattis aliquet hac quis. Id hac maecenas ac donec pharetra eget.",
-    icon: FingerPrintIcon,
+      "Registra la información de tus destinos y tipos de transportes e informa tus mercancías.",
+    icon: HiOutlineTruck,
   },
 ];
 
