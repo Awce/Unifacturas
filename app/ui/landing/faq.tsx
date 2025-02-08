@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
+import { motion } from "framer-motion";
 
 const Faq = () => {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const toggleAccordion = (index) => {
+  const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
@@ -14,17 +15,17 @@ const Faq = () => {
     {
       title: "¿Qué debo hacer para comenzar a Facturar?",
       content:
-        "Puedes comenzar a utilizar el servicio con solo pasar por una rápida configuración, el sistema te guiara con 3 sencillos pasos. Para hacer esto, necesitas tener un correo electrónico y un número de teléfono activo, constancia de situacion fiscal, régimen fiscal y sus tus archivos CSD (Certificado de Sello Digital).",
+        "Puedes comenzar a utilizar el servicio con solo pasar por una rápida configuración, el sistema te guiará con 3 sencillos pasos. Para hacer esto, necesitas tener un correo electrónico y un número de teléfono activo, constancia de situación fiscal, régimen fiscal y tus archivos CSD (Certificado de Sello Digital).",
     },
     {
       title: "¿Qué tipos de comprobante puedo generar en este sistema?",
       content:
-        "En Unifacturas tenemos la convicción que el software es personal, así que pensamos que debe de adaptarse a ti y a tus procesos. Sin embargo, facilitamos mas su funcionamiento, ya que puedes hacer cualquier tipo de comprobante desde la misma pantalla, estos son los comprobantes que puedes realizar: Remisiones de venta, Complemento de pago, Nota de crédito, Nota de débito, Factura electrónica simple CFDI, Factura electrónica Global, Complemento Carta porte, Factura con factoraje, Addendas.",
+        "En Unifacturas tenemos la convicción que el software es personal, así que pensamos que debe adaptarse a ti y a tus procesos. Sin embargo, facilitamos más su funcionamiento, ya que puedes hacer cualquier tipo de comprobante desde la misma pantalla. Estos son los comprobantes que puedes realizar: Remisiones de venta, Complemento de pago, Nota de crédito, Nota de débito, Factura electrónica simple CFDI, Factura electrónica Global, Complemento Carta porte, Factura con factoraje, Addendas.",
     },
     {
       title: "¿Puedo usar otra moneda diferente al Peso Mexicano (MXN)?",
       content:
-        "Sí, el sistema Multimoneda *(Disponible desde el plan Emprendedor), por lo que puedes usar monedas con USD / EUR, etc.",
+        "Sí, el sistema Multimoneda *(Disponible desde el plan Emprendedor)*, por lo que puedes usar monedas con USD / EUR, etc.",
     },
     {
       title: "¿Puedo enviar una factura electrónica por WhatsApp?",
@@ -35,6 +36,7 @@ const Faq = () => {
 
   return (
     <div className="py-24 sm:py-32">
+      {/* Encabezado */}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:text-center">
           <h2 className="text-base font-semibold leading-7 text-indigo-600">
@@ -45,23 +47,35 @@ const Faq = () => {
           </p>
         </div>
       </div>
-      <div className="w-full mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
+
+      {/* Contenedor del acordeón adaptado */}
+      <div className="w-full mt-16 px-6 max-w-5xl mx-auto">
         {sections.map((section, index) => (
-          <div key={index} className="border rounded-lg overflow-hidden">
+          <div key={index} className="border rounded-lg overflow-hidden mb-4">
             <button
               onClick={() => toggleAccordion(index)}
-              className="w-full flex justify-between items-center p-4 transition"
+              className="w-full flex justify-between items-center p-4 transition-colors"
             >
               <span className="text-left flex-1">{section.title}</span>
-              <ChevronDownIcon
-                className={`w-5 h-5 transition-transform ${
-                  openIndex === index ? "rotate-180" : "rotate-0"
-                }`}
-              />
+              <motion.div
+                animate={{ rotate: openIndex === index ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ChevronDownIcon className="w-5 h-5" />
+              </motion.div>
             </button>
-            {openIndex === index && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={
+                openIndex === index
+                  ? { height: "auto", opacity: 1 }
+                  : { height: 0, opacity: 0 }
+              }
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
               <div className="p-4 border-t">{section.content}</div>
-            )}
+            </motion.div>
           </div>
         ))}
       </div>
