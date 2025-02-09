@@ -67,6 +67,15 @@ export default function Navigation() {
             href="/login"
             className="text-sm font-semibold leading-6 hover:text-indigo-600"
           >
+            Distribuidores
+          </Link>
+        </div>
+
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+          <Link
+            href="/login"
+            className="text-sm font-semibold leading-6 hover:text-indigo-600"
+          >
             Inicia sesión <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
@@ -110,6 +119,14 @@ export default function Navigation() {
                     {item.name}
                   </Link>
                 ))}
+              </div>
+              <div className="py-6">
+                <Link
+                  href="/login"
+                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                >
+                  Distribuidores
+                </Link>
               </div>
               <div className="py-6">
                 <Link

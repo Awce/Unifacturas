@@ -36,7 +36,6 @@ const Faq = () => {
 
   return (
     <div className="py-24 sm:py-32">
-      {/* Encabezado */}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:text-center">
           <h2 className="text-base font-semibold leading-7 text-indigo-600">
@@ -47,8 +46,6 @@ const Faq = () => {
           </p>
         </div>
       </div>
-
-      {/* Contenedor del acordeón adaptado */}
       <div className="w-full mt-16 px-6 max-w-5xl mx-auto">
         {sections.map((section, index) => (
           <div key={index} className="border rounded-lg overflow-hidden mb-4">

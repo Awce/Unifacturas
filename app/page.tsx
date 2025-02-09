@@ -6,6 +6,8 @@ import Features from "./ui/landing/features";
 import Footer from "./ui/landing/footer";
 import Faq from "./ui/landing/faq";
 import Accesories from "./ui/landing/accesories";
+import TestimonialCarousel from "./ui/landing/testimonials";
+import Pricing from "./ui/landing/pricing";
 
 export default function Home() {
   return (
@@ -18,8 +20,10 @@ export default function Home() {
         <Details />
         <Features />
         <Accesories />
+        <Pricing />
         <Blog />
         <Faq />
+        <TestimonialCarousel />
       </div>
       <Footer />
     </>

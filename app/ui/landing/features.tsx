@@ -33,7 +33,6 @@ export default function Features() {
     <div className="overflow-hidden py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-end">
-          {/* Columna de texto */}
           <div>
             <h2 className="text-base font-semibold text-indigo-600">
               Baterías incluidas: tiene todo lo que necesitas.
@@ -59,7 +58,6 @@ export default function Features() {
               ))}
             </dl>
           </div>
-          {/* Columna de la imagen alineada con la lista */}
           <div className="flex items-start">
             <ImageSlider />
           </div>
