@@ -15,12 +15,28 @@ const Faq = () => {
     {
       title: "¿Qué debo hacer para comenzar a Facturar?",
       content:
-        "Puedes comenzar a utilizar el servicio con solo pasar por una rápida configuración, el sistema te guiará con 3 sencillos pasos. Para hacer esto, necesitas tener un correo electrónico y un número de teléfono activo, constancia de situación fiscal, régimen fiscal y tus archivos CSD (Certificado de Sello Digital).",
+        "Puedes comenzar a utilizar el servicio con solo pasar por una rápida configuración, el sistema te guiará con 3 sencillos pasos. Para hacer esto, necesitas tener un correo electrónico y un número de teléfono activo, constancia de situación fiscal, régimen fiscal y tus archivos CSD (Certificado de Sello Digital) o si lo prefieres, nuestro equipo lo cargará de forma gratuita por ti.",
     },
     {
       title: "¿Qué tipos de comprobante puedo generar en este sistema?",
       content:
-        "En Unifacturas tenemos la convicción que el software es personal, así que pensamos que debe adaptarse a ti y a tus procesos. Sin embargo, facilitamos más su funcionamiento, ya que puedes hacer cualquier tipo de comprobante desde la misma pantalla. Estos son los comprobantes que puedes realizar: Remisiones de venta, Complemento de pago, Nota de crédito, Nota de débito, Factura electrónica simple CFDI, Factura electrónica Global, Complemento Carta porte, Factura con factoraje, Addendas.",
+        "En Unifacturas tenemos la convicción que el software es personal, así que pensamos que debe adaptarse a ti y a tus procesos. Sin embargo, facilitamos más su funcionamiento, ya que puedes hacer cualquier tipo de comprobante desde la misma pantalla. Estos son los comprobantes que puedes realizar: Remisiones de venta, Complemento de pago, Nota de crédito, Nota de débito, Factura electrónica simple CFDI, Factura electrónica Global, Complemento Carta porte, Factura con factoraje y Addendas.",
+    },
+    {
+      title: "¿Funciona en cualquier computadora o dispositivo electrónico?",
+      content:
+        "¡Sí! nuestro sistema no requiere ningún dispositivo específico, por lo que funciona en cualquier computadora, tablet o celular con acceso a internet y no necesitas instalar nada.",
+    },
+    {
+      title: "¿Cómo se carga el inventario inicial?",
+      content:
+        "Puedes hacerlo sencillamente subiendo una planilla de Excel o si lo prefieres, nuestro equipo lo cargará de forma gratuita por ti.",
+    },
+    {
+      title:
+        "¿Es compatible con cualquier impresora y lectoras de codigo de barras?",
+      content:
+        "Puedes utilizar cualquier impresora térmica de tipo USB o Bluetooth y es compatible con cualquier tipo de lectora de códigos de barra y también puedes utilizar tu celular para escanear tus códigos!",
     },
     {
       title: "¿Puedo usar otra moneda diferente al Peso Mexicano (MXN)?",
@@ -31,6 +47,11 @@ const Faq = () => {
       title: "¿Puedo enviar una factura electrónica por WhatsApp?",
       content:
         "Sí, para enviar una factura electrónica por WhatsApp, genera la factura utilizando el asistente virtual. Una vez creada, el bot te proporcionará los archivos PDF y XML que podrás reenviar directamente a tus contactos de WhatsApp, facilitando una entrega rápida y eficiente sin salir de la aplicación.",
+    },
+    {
+      title: "¿Se puede cancelar mi suscripción?",
+      content:
+        "Puedes cancelar tu suscripción en cualquier momento. Contactándonos a nuestro Whatsapp (+52 56 2809 3996) inmediatamente te ayudaremos con la cancelación.",
     },
   ];
 

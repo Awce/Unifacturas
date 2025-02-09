@@ -67,15 +67,6 @@ export default function Navigation() {
             href="/login"
             className="text-sm font-semibold leading-6 hover:text-indigo-600"
           >
-            Distribuidores
-          </Link>
-        </div>
-
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Link
-            href="/login"
-            className="text-sm font-semibold leading-6 hover:text-indigo-600"
-          >
             Inicia sesión <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
