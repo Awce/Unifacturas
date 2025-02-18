@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState, useEffect, useMemo } from "react";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 export default function Hero() {
@@ -10,23 +10,26 @@ export default function Hero() {
     "Sistema de Facturación Electrónica"
   );
 
-  const texts = [
-    "Sistema de Facturación Electrónica",
-    "Sistema Punto de Venta",
-    "Sistema de Inventario",
-    "Sistema de Nomina",
-    "Sistema de Contabilidad",
-  ];
+  const texts = useMemo(
+    () => [
+      "Sistema de Facturación Electrónica",
+      "Sistema Punto de Venta",
+      "Sistema de Inventario",
+      "Sistema de Nomina",
+      "Sistema de Contabilidad",
+    ],
+    []
+  );
 
   useEffect(() => {
     let currentIndex = 0;
     const interval = setInterval(() => {
       currentIndex = (currentIndex + 1) % texts.length;
       setCurrentText(texts[currentIndex]);
-    }, 3000); // Cambiar cada 3 segundos
+    }, 3000);
 
-    return () => clearInterval(interval); // Limpiar el intervalo al desmontar el componente
-  }, []);
+    return () => clearInterval(interval);
+  }, [texts]);
 
   return (
     <div className="flex grow mt-4 flex-col gap-4 md:flex-row">
@@ -50,7 +53,7 @@ export default function Hero() {
             </h2>
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-6xl">
               <motion.span
-                key={currentText} // Asegura que Framer Motion detecte el cambio de texto
+                key={currentText}
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -50 }}
