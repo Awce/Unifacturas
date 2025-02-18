@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebook, FaGithub, FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 import CountrySelector from "../../components/ContrySelector";
 
 const social = [
@@ -20,24 +20,30 @@ const social = [
     icon: FaXTwitter,
     link: "https://twitter.com/unifacturas",
   },
-  { name: "Github", icon: FaGithub, link: "https://github.com/unifacturas" },
+  {
+    name: "Linkedin",
+    icon: FaLinkedinIn,
+    link: "https://www.linkedin.com/company/unifacturas",
+  },
 ];
 
-const data = [
+const sections = [
   {
     name: "Productos",
-    links: [
-      { description: "CFDI", url: "/cdfi" },
-      { description: "Facturación", url: "/facturacion" },
-      { description: "Punto de Venta", url: "/punto-de-venta" },
+    items: [
+      { description: "Factura Electrónica", url: "/cdfi" },
+      { description: "Punto de Venta", url: "/pos" },
+      { description: "Control de Iventario", url: "/store" },
+      { description: "Nómina", url: "/payroll" },
+      { description: "Contabilidad", url: "/accounting" },
     ],
   },
   {
     name: "Utilidades",
-    links: [
-      { description: "Factura", url: "/factura" },
-      { description: "Factura Electrónica", url: "/factura-electronica" },
-      { description: "Factur" },
+    items: [
+      { description: "Distribuidores", url: "/partners" },
+      { description: "Blog y Recursos", url: "/blog" },
+      { description: "Contacto y Soporte", url: "/support" },
     ],
   },
 ];
@@ -59,9 +65,16 @@ export default function Footer() {
             <CountrySelector />
           </div>
         </div>
-        {data.map((item, index) => (
+        {sections.map((section, index) => (
           <div key={index} className="col-span-2 pt-8 md:pt-2">
-            <p className="text-lg font-bold">{item.name}</p>
+            <p className="text-lg font-bold">{section.name}</p>
+            <ul>
+              {section.items.map((item, i) => (
+                <li key={i} className="py-1 text-gray-500 hover:text-white">
+                  <Link href={item.url}>{item.description}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
@@ -77,15 +90,15 @@ export default function Footer() {
           </Link>
         </p>
         <div className="py-6 text-center text-xs">
-          <Link href="/" className="text-pretty hover:text-white">
+          <Link href="/terms" className="text-pretty hover:text-white">
             Terminos y Condiciones
           </Link>{" "}
           {" | "}
-          <Link href="/" className="text-pretty hover:text-white">
+          <Link href="/cookies" className="text-pretty hover:text-white">
             Politica de Cookies
           </Link>{" "}
           {" | "}
-          <Link href="/" className="text-pretty hover:text-white">
+          <Link href="/legal" className="text-pretty hover:text-white">
             Aviso Legal
           </Link>
         </div>
