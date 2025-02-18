@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaFacebook, FaGithub, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import CountrySelector from "../../components/ContrySelector";
 
 const social = [
   {
@@ -22,6 +23,25 @@ const social = [
   { name: "Github", icon: FaGithub, link: "https://github.com/unifacturas" },
 ];
 
+const data = [
+  {
+    name: "Productos",
+    links: [
+      { description: "CFDI", url: "/cdfi" },
+      { description: "Facturación", url: "/facturacion" },
+      { description: "Punto de Venta", url: "/punto-de-venta" },
+    ],
+  },
+  {
+    name: "Utilidades",
+    links: [
+      { description: "Factura", url: "/factura" },
+      { description: "Factura Electrónica", url: "/factura-electronica" },
+      { description: "Factur" },
+    ],
+  },
+];
+
 export default function Footer() {
   return (
     <div className="w-full items-center mt-24 bg-slate-900 text-gray-300 py-y px-2">
@@ -32,10 +52,18 @@ export default function Footer() {
             alt="Unifacturas Logo"
             width={280}
             height={120}
-            className="mr-4 h-10"
+            className="mr-4 h-10 left-0"
           />
+          <div className="col-span-2 pt-12 md:pt-2 px-2">
+            <p className="text-sm">Selecciona el país</p>
+            <CountrySelector />
+          </div>
         </div>
-        <div className="col-span-2 pt-8 md:pt-2"></div>
+        {data.map((item, index) => (
+          <div key={index} className="col-span-2 pt-8 md:pt-2">
+            <p className="text-lg font-bold">{item.name}</p>
+          </div>
+        ))}
       </div>
       <div className="flex flex-col max-w-[1240px] px-2 py-4 mx-auto justify-between sm:flex-row text-center text-gray-500">
         <p className="py-4">
@@ -48,6 +76,19 @@ export default function Footer() {
             Unifacturas
           </Link>
         </p>
+        <div className="py-6 text-center text-xs">
+          <Link href="/" className="text-pretty hover:text-white">
+            Politica de Privacidad
+          </Link>{" "}
+          {" | "}
+          <Link href="/" className="text-pretty hover:text-white">
+            Politica de Cookies
+          </Link>{" "}
+          {" | "}
+          <Link href="/" className="text-pretty hover:text-white">
+            Aviso Legal
+          </Link>
+        </div>
         <div className="flex justify-between sm:w-[300px] pt-4 text-2xl">
           {social.map((x, index) => {
             return <x.icon key={index} className="hover:text-white" />;

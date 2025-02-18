@@ -26,8 +26,8 @@ const Logo = () => {
         <Image
           alt="Unifacturas Logo"
           src={logoSrc}
-          width={500}
-          height={500}
+          width={280}
+          height={120}
           className="h-8 w-auto"
         />
       </Link>
