@@ -78,7 +78,7 @@ export default function Footer() {
         </p>
         <div className="py-6 text-center text-xs">
           <Link href="/" className="text-pretty hover:text-white">
-            Politica de Privacidad
+            Terminos y Condiciones
           </Link>{" "}
           {" | "}
           <Link href="/" className="text-pretty hover:text-white">
@@ -91,7 +91,11 @@ export default function Footer() {
         </div>
         <div className="flex justify-between sm:w-[300px] pt-4 text-2xl">
           {social.map((x, index) => {
-            return <x.icon key={index} className="hover:text-white" />;
+            return (
+              <Link href={x.link} key={index}>
+                <x.icon key={index} className="hover:text-white" />
+              </Link>
+            );
           })}
         </div>
       </div>
