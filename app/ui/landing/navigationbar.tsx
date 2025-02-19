@@ -32,7 +32,7 @@ export default function Navigation() {
   return (
     <header
       className={`fixed w-full inset-x-0 top-0 z-50 transition-all duration-400 ease-in-out ${
-        isScrolled ? "shadow-md bg-opacity-25 bg-white" : ""
+        isScrolled ? "shadow-md bg-white/30 backdrop-blur-md" : ""
       }`}
     >
       <nav

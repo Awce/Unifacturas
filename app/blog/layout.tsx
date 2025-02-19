@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Navigation from "../ui/dashboard/topnav";
+import Footer from "../ui/landing/footer";
 
 export const metadata: Metadata = {
   title: "Unifacturas | Blog",
@@ -12,10 +14,14 @@ export default function Layout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
-      <div className="flex-grow w-screen flex flex-col md:overflow-y-auto md:p-12">
-        {children}
+    <>
+      <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
+        <Navigation />
+        <div className="flex-grow w-screen flex flex-col md:overflow-y-auto md:p-12">
+          {children}
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }
