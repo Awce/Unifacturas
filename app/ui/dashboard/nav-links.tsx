@@ -5,6 +5,9 @@ import {
   HomeIcon,
   CubeIcon,
   DocumentDuplicateIcon,
+  BanknotesIcon,
+  BuildingStorefrontIcon,
+  CalculatorIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,11 +17,10 @@ const links = [
   { name: "Inicio", href: "/dashboard", icon: HomeIcon },
   { name: "Productos", href: "/dashboard/products", icon: CubeIcon },
   { name: "Contactos", href: "/dashboard/customers", icon: UserGroupIcon },
-  {
-    name: "Comprobantes",
-    href: "/dashboard/invoices",
-    icon: DocumentDuplicateIcon,
-  },
+  { name: "Comprobantes", href: "/dashboard/invoices", icon: DocumentDuplicateIcon },
+  { name: "POS", href: "/dashboard/pos", icon: BuildingStorefrontIcon },
+  { name: "Caja", href: "/dashboard/cash", icon: BanknotesIcon },
+  { name: "Contabilidad", href: "/dashboard/books", icon: CalculatorIcon },
 ];
 
 export default function NavLinks() {
@@ -28,22 +30,23 @@ export default function NavLinks() {
     <>
       {links.map((link) => {
         const LinkIcon = link.icon;
+        const isActive = pathname === link.href;
+
         return (
           <Link
             key={link.name}
             href={link.href}
             className={clsx(
-              "flex h-[48px] grow items-center justify-center gap-2 rounded-md p-3 text-sm font-medium hover:bg-gray-700 hover:text-white md:flex-none md:justify-start md:p-2 md:px-3",
-              {
-                "bg-gray-900 text-white": pathname === link.href,
-              }
+              "group flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white",
+              isActive && "bg-gray-900 text-white"
             )}
           >
-            <LinkIcon className="w-6" />
-            <p className="hidden md:block">{link.name}</p>
+            <LinkIcon className="h-5 w-5" />
+            <span className="truncate">{link.name}</span>
           </Link>
         );
       })}
     </>
   );
 }
+

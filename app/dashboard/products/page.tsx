@@ -1,3 +1,9 @@
+import ProductsHeader from "@/app/ui/dashboard/products/products-header";
+
 export default function Page() {
-    return <p>Productos</p>;
+    return (
+      <div>
+        <ProductsHeader />
+      </div>
+    );
   }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SideNav from "../ui/dashboard/sidenav";
+import TopNav from "../ui/dashboard/topnav";
 
 export const metadata: Metadata = {
   title: "Unifacturas | Bienvenido",
@@ -9,17 +10,21 @@ export const metadata: Metadata = {
 
 export default function Layout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
       <div className="w-full flex-none md:w-64">
         <SideNav />
       </div>
-      <div className="flex-grow w-screen flex flex-col md:overflow-y-auto md:p-12">
-        {children}
+      <div className="flex-grow w-screen flex flex-col md:overflow-y-auto bg-white px-4">
+        <TopNav />
+        <div className="p-4 md:p-8">
+          {children}
+        </div>
       </div>
     </div>
   );
 }
+

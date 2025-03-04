@@ -1,136 +1,132 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Dialog, DialogPanel } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-
+import { useState, useRef, useEffect } from "react";
+import { BellIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
-import Logo from "../../components/Logo";
-import ToggleButton from "../../components/ToggleButton";
 
-const navigation = [
-  { name: "Últimos artículos", href: "/blog" },
-  { name: "Descubrir", href: "/features" },
-  { name: "Precios", href: "/pricing" },
-  { name: "¿Cómo funciona?", href: "/docs" },
-];
+// Definir el tipo de datos que manejará la búsqueda
+type SearchResult = {
+  id: number;
+  type: string;
+  name: string;
+};
 
-export default function Navigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+export default function TopNav() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]); // Definir tipo
+  const [isSearching, setIsSearching] = useState(false);
 
+  const menuRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  // Cierra los menús si se hace clic fuera
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        menuRef.current && !menuRef.current.contains(e.target as Node) &&
+        searchRef.current && !searchRef.current.contains(e.target as Node)
+      ) {
+        setIsOpen(false);
+        setSearchResults([]);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  return (
-    <header
-      className={`fixed w-full inset-x-0 top-0 z-50 transition-all duration-400 ease-in-out ${
-        isScrolled ? "shadow-md bg-opacity-25 bg-white" : ""
-      }`}
-    >
-      <nav
-        aria-label="Global"
-        className="flex items-center justify-between p-6 lg:px-8"
-      >
-        <Logo />
-        <div className="flex lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5"
-          >
-            <span className="sr-only">Open main menu</span>
-            <Bars3Icon aria-hidden="true" className="h-6 w-6" />
-          </button>
-        </div>
-        <div className="hidden lg:flex lg:gap-x-12">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={"text-sm font-semibold leading-6 "}
-            >
-              {item.name}
-            </Link>
-          ))}
-        </div>
+  // Simulación de búsqueda en base de datos
+  useEffect(() => {
+    if (searchTerm.length > 1) {
+      setIsSearching(true);
+      // Aquí conectarás con la API en el futuro
+      setTimeout(() => {
+        setSearchResults([
+          { id: 1, type: "Producto", name: "Driver Callaway" },
+          { id: 2, type: "Usuario", name: "Raul Hernandez" },
+          { id: 3, type: "Factura", name: "Factura #1234" },
+          { id: 4, type: "Contacto", name: "Juan Pérez" },
+        ]);
+        setIsSearching(false);
+      }, 500);
+    } else {
+      setSearchResults([]);
+      setIsSearching(false);
+    }
+  }, [searchTerm]);
 
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Link
-            href="/login"
-            className="text-sm font-semibold leading-6 hover:text-indigo-600"
-          >
-            Inicia sesión <span aria-hidden="true">&rarr;</span>
-          </Link>
+  return (
+    <nav className="flex items-center justify-between border-b border-gray-200 py-2 px-4">
+      {/* Búsqueda */}
+      <div className="relative" ref={searchRef}>
+        <div className="relative text-gray-400 focus-within:text-gray-600">
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-2 h-5 w-5" />
+          <input
+            type="search"
+            placeholder="Buscar..."
+            className="w-72 rounded-md border border-gray-300 bg-gray-50 py-2 pl-10 pr-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         </div>
-        <div className="hidden lg:flex lg:gap-x-4 mx-2">
-          <ToggleButton />
-        </div>
-      </nav>
-      <Dialog
-        open={mobileMenuOpen}
-        onClose={setMobileMenuOpen}
-        className="lg:hidden"
-      >
-        <div className="fixed inset-0 z-50" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-          <div className="flex items-center justify-between">
-            <Image
-              src="/logob.svg"
-              alt="Unifacturas Logo"
-              width={500}
-              height={500}
-              className="mr-4 h-10"
-            />
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              className="-m-2.5 rounded-md p-2.5 text-gray-700"
-            >
-              <span className="sr-only">Close menu</span>
-              <XMarkIcon aria-hidden="true" className="h-6 w-6" />
-            </button>
-          </div>
-          <div className="mt-6 flow-root">
-            <div className="-my-6 divide-y divide-gray-500/10">
-              <div className="space-y-2 py-6">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+        {/* Resultados de búsqueda */}
+        {searchTerm.length > 1 && (
+          <div className="absolute left-0 mt-1 w-72 bg-white border border-gray-300 rounded-md shadow-lg">
+            {isSearching ? (
+              <p className="px-4 py-2 text-sm text-gray-500">Buscando...</p>
+            ) : searchResults.length > 0 ? (
+              <ul className="max-h-48 overflow-y-auto">
+                {searchResults.map((result) => (
+                  <li
+                    key={result.id}
+                    className="px-4 py-2 text-sm hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setSearchTerm(result.name)}
                   >
-                    {item.name}
-                  </Link>
+                    <span className="font-medium text-indigo-500">{result.type}:</span> {result.name}
+                  </li>
                 ))}
-              </div>
-              <div className="py-6">
-                <Link
-                  href="/login"
-                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Distribuidores
-                </Link>
-              </div>
-              <div className="py-6">
-                <Link
-                  href="/login"
-                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Inicia sesión
-                </Link>
-              </div>
-            </div>
+              </ul>
+            ) : (
+              <p className="px-4 py-2 text-sm text-gray-500">No se encontraron resultados</p>
+            )}
           </div>
-        </DialogPanel>
-      </Dialog>
-    </header>
+        )}
+      </div>
+
+      {/* Notificaciones y usuario */}
+      <div className="flex items-center space-x-4">
+        <button className="rounded-full p-2 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <BellIcon className="h-6 w-6" />
+        </button>
+
+        {/* Menú usuario */}
+        <div className="relative" ref={menuRef}>
+          <button
+            className="flex items-center space-x-2 focus:outline-none"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <Image src="/yo.png" alt="Raul Hernandez" width={32} height={32} className="rounded-full" />
+            <span className="font-medium text-gray-700">Raul Hernandez</span>
+          </button>
+
+          {isOpen && (
+            <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg">
+              <Link href="/dashboard/account" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                Your profile
+              </Link>
+              <Link href="/" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                Sign out
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </nav>
   );
 }
+
+
+
+
+

@@ -1,35 +1,62 @@
 import Link from "next/link";
-import NavLinks from "@/app/ui/dashboard/nav-links";
-
 import Image from "next/image";
-
-import { PowerIcon } from "@heroicons/react/24/outline";
+import { PowerIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+import NavLinks from "@/app/ui/dashboard/nav-links";
+import TeamLinks from "@/app/ui/dashboard/team-links"; // Ejemplo opcional para la sección "Tus equipos"
 
 export default function SideNav() {
   return (
-    <div className="flex h-full flex-col px-3 py-4 md:px-2 bg-gray-800">
-      <Link
-        className="mb-2 flex h-20 items-center justify-start p-4 md:h-40"
-        href="/"
-      >
+    <div className="flex h-screen w-64 flex-col bg-gray-800 text-white">
+      {/* Logo / Marca */}
+      <div className="flex items-center h-16 px-4">
+        <Link href="/" className="flex items-center gap-2">
         <Image
           alt="Product screenshot"
           src="/logow.svg"
           width={32}
           height={42}
-          className="max-w-none sm:w-[27rem]"
+          className="max-w-none sm:w-[12rem]"
         />
-      </Link>
-      <div className="flex grow flex-row justify-between space-x-2 md:flex-col md:space-x-0 md:space-y-2 text-white">
-        <NavLinks />
-        <div className="hidden h-auto w-full grow rounded-md md:block "></div>
-        <form>
-          <button className="flex h-[48px] w-full grow items-center justify-center gap-2 rounded-md p-3 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white md:flex-none md:justify-start md:p-2 md:px-3">
-            <PowerIcon className="w-6" />
-            <div className="hidden md:block">Cerrar sessión</div>
-          </button>
-        </form>
+        </Link>
       </div>
+
+      {/* Navegación principal */}
+      <nav className="mt-4 flex-1 px-2 space-y-1">
+        <NavLinks />
+      </nav>
+
+      {/* Sección "Tus empresas" */}
+      <div className="mt-4 px-2">
+        <h3 className="px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+          Tus Empresas
+        </h3>
+        <TeamLinks />
+      </div>
+
+      {/* Separador opcional */}
+      <div className="my-4 border-t border-gray-700" />
+
+      {/* Link de Configuración (opcional) */}
+      <div className="px-2 mb-4">
+        <Link
+          href="/dashboard/settings"
+          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white"
+        >
+          <Cog6ToothIcon className="h-5 w-5" />
+          <span>Configuración</span>
+        </Link>
+      </div>
+
+      {/* Botón de Cerrar sesión */}
+      <form className="px-2 mb-4">
+        <button
+          type="button"
+          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white"
+        >
+          <PowerIcon className="h-5 w-5" />
+          <span>Cerrar sesión</span>
+        </button>
+      </form>
     </div>
   );
 }

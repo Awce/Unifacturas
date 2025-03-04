@@ -1,3 +1,9 @@
+import InvoiceHeader from "@/app/ui/dashboard/invoices/invoices-header";
+
 export default function Page() {
-  return <p>Invoice</p>;
+  return (
+    <div>
+      <InvoiceHeader />
+    </div>
+  );
 }
