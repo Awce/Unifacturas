@@ -29,7 +29,7 @@ export default function ProductsHeader() {
   }, []);
 
   // Pestañas
-  const tabs = ["Todos", "Inventario"];
+  const tabs = ["Todos", "Catálogo de Productos", "Inventario", "Almacenes"];
   const [activeTab, setActiveTab] = useState("Todos");
 
   return (

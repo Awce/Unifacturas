@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navigation from "../ui/dashboard/topnav";
 import Footer from "../ui/landing/footer";
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ export default function Layout({
   return (
     <>
       <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
-        <Navigation />
         <div className="flex-grow w-screen flex flex-col md:overflow-y-auto md:p-12">
           {children}
         </div>

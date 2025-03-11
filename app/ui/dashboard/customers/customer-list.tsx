@@ -71,7 +71,7 @@ export default function PeopleTable() {
   );
 
   return (
-    <div className="overflow-x-auto rounded-lg bg-white shadow">
+    <div className="overscroll-auto md:overscroll-contain bg-white shadow">
       <table className="min-w-full divide-y divide-gray-200 text-sm">
         {/* Encabezados de la tabla */}
         <thead className="bg-gray-50 text-gray-700">

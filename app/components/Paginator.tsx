@@ -55,7 +55,7 @@ export default function Paginator({
             <span
               key={index}
               className={`cursor-pointer px-2 ${
-                currentPage === page ? "text-indigo-500 font-bold border-b-2 border-indigo-500" : "text-gray-500 hover:text-indigo-500"
+                currentPage === page ? "text-indigo-500 font-bold border-t-2 border-indigo-500" : "text-gray-500 hover:text-indigo-500"
               }`}
               onClick={() => handlePageChange(page)}
             >
