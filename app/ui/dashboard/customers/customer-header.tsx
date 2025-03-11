@@ -29,7 +29,7 @@ export default function CustomerHeader() {
   }, []);
 
   // Pestañas
-  const tabs = ["Todos", "Clientes", "Proveedores"];
+  const tabs = ["Todos", "Clientes", "Proveedores", "Vendedores"];
   const [activeTab, setActiveTab] = useState("Todos");
 
   return (

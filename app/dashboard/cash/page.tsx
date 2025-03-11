@@ -1,3 +1,9 @@
+import CashContent from "@/app/ui/dashboard/cash/cash-content";
+
 export default function Page() {
-    return <p>Caja</p>;
+    return (
+      <div> 
+        <CashContent/>
+      </div>
+    );
   }
