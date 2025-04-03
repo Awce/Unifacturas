@@ -1,41 +1,10 @@
 "use client";
 
 import React from "react";
-import {
-  ArrowUpCircleIcon,
-  ArrowDownCircleIcon,
-  DocumentCheckIcon,
-} from "@heroicons/react/24/outline";
 
 export default function CashContent() {
   return (
     <div className="p-4">
-      {/* Encabezado */}
-      <header className="mb-4 flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-indigo-600">Caja Principal</h1>
-          <p className="text-sm text-gray-500">
-            Registra ingresos y egresos en efectivo de tu caja chica
-          </p>
-        </div>
-
-        {/* Botones de acciones */}
-        <div className="flex flex-wrap gap-2">
-          <button className="flex items-center space-x-1 rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-600">
-            <ArrowUpCircleIcon className="h-5 w-5" />
-            <span>Ingresar Efectivo</span>
-          </button>
-          <button className="flex items-center space-x-1 rounded-md bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
-            <ArrowDownCircleIcon className="h-5 w-5" />
-            <span>Retirar Efectivo</span>
-          </button>
-          <button className="flex items-center space-x-1 rounded-md bg-green-500 px-4 py-2 text-sm font-medium text-white hover:bg-green-600">
-            <DocumentCheckIcon className="h-5 w-5" />
-            <span>Hacer Corte de Caja</span>
-          </button>
-        </div>
-      </header>
-
       {/* Contenido principal */}
       <main className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Sección de métodos de pago (tabla) */}

@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt      DateTime  @default(now())
+  email          String    @unique
+  hashedPassword String
+  firebaseId     String?   @unique
+  name           String?
+  role           Role      @default(GUEST)
+  plan           Plan      @default(FREE)
+  profiles       Profile[]
+}
+
+model Profile {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt    DateTime      @default(now())
+  rfc          String
+  user         User?         @relation(fields: [userId], references: [id])
+  userId       String        @db.ObjectId
+  products     Product[]
+  invoices     Invoice[]
+  contacts     Contact[]
+  expenses     Expense[]
+  company      Company?      @relation(fields: [companyId], references: [id])
+  companyId    String?       @db.ObjectId
+  transactions Transaction[] // Aquí agregamos la relación con Transaction
+}
+
+model Product {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt    DateTime      @default(now())
+  name         String
+  description  String
+  price        Int
+  profile      Profile?      @relation(fields: [profileId], references: [id])
+  profileId    String        @db.ObjectId
+  transactions Transaction[] // Aquí agregamos la relación con Transaction
+}
+
+model Expense {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  amount    Float
+  date      DateTime
+  dateAdded DateTime @default(now())
+  profile   Profile? @relation(fields: [profileId], references: [id])
+  profileId String   @db.ObjectId
+}
+
+model Invoice {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt    DateTime      @default(now())
+  profile      Profile?      @relation(fields: [profileId], references: [id])
+  profileId    String        @db.ObjectId
+  invoiceType  InvoiceType   @default(I)
+  transactions Transaction[]
+}
+
+model Transaction {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt DateTime @default(now())
+  amount    Float
+  profileId String   @db.ObjectId
+  invoiceId String   @db.ObjectId
+  productId String?  @db.ObjectId
+  couponId  String?  @db.ObjectId
+  profile   Profile  @relation(fields: [profileId], references: [id])
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id])
+  product   Product? @relation(fields: [productId], references: [id])
+  coupon    Coupon?  @relation(fields: [couponId], references: [id])
+}
+
+model Coupon {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  code         String        @unique
+  discount     Float
+  companyId    String        @db.ObjectId
+  company      Company       @relation(fields: [companyId], references: [id])
+  transactions Transaction[] // Aquí agregamos la relación con Transaction
+}
+
+model Company {
+  id       String    @id @default(auto()) @map("_id") @db.ObjectId
+  name     String
+  rfc      String
+  profiles Profile[]
+  coupons  Coupon[]
+}
+
+model Contact {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt   DateTime    @default(now())
+  profileId   String      @db.ObjectId
+  contactType ContactType @default(CUSTOMER)
+  profile     Profile     @relation(fields: [profileId], references: [id])
+}
+
+enum Role {
+  GUEST
+  ACCOUNTANT
+  OWNER
+  MANAGER
+}
+
+enum Plan {
+  FREE
+  BASIC
+  ENTREPRENEUR
+  ENTERPRICE
+}
+
+enum InvoiceType {
+  I // Ingreso
+  E // Egreso
+  P // Pago
+  T // Traspaso
+  N // Nota
+}
+
+enum ContactType {
+  USER
+  SUPPLIER
+  CUSTOMER
+}

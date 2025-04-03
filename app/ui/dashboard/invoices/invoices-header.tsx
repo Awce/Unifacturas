@@ -38,8 +38,8 @@ export default function InvoiceHeader() {
       <div className="flex items-center justify-between">
         {/* Título */}
         <div >
-          <h1 className="text-2xl font-bold sm:truncate sm:text-3xl sm:tracking-tight">Comprobantes</h1>
-          <p className="mt-2 flex items-center text-sm">Genera tus comprobantes de ventas y cobros, y envía los comprobantes a tus clientes</p>
+          <h1 className="text-2xl font-bold sm:truncate sm:text-3xl sm:tracking-tight text-black">Comprobantes</h1>
+          <p className="mt-2 flex items-center text-sm text-gray-700">Genera tus comprobantes de ventas y cobros, y envía los comprobantes a tus clientes</p>
         </div>
         
         {/* Botones a la derecha */}

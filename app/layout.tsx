@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "./context/ThemeProvider";
+import { Providers } from './providers';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title:
-    "Unifacturas | Sistema de facturación electrónica universal, v4.0 del SAT.",
+    "Unifacturas | Sistema de facturación electrónica universal.",
   description:
     "Unifacturas | Sistema de facturación electrónica, factura facíl, en un sistema flexible y rápido.",
 };
@@ -30,7 +30,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

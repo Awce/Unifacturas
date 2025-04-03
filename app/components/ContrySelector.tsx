@@ -6,6 +6,7 @@ import Image from "next/image";
 const countries = [
   { name: "México", code: "MX", flag: "/mx.png" },
   { name: "Colombia", code: "CO", flag: "/co.png" },
+  { name: "Chile", code: "CH", flag: "/ch.png" },
   { name: "España", code: "ES", flag: "/es.png" },
   { name: "Argentina", code: "AR", flag: "/ar.png" },
 ];

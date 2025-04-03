@@ -39,8 +39,8 @@ export default function ProductsHeader() {
       <div className="flex items-center justify-between">
         {/* Título */}
         <div >
-          <h1 className="text-2xl font-bold sm:truncate sm:text-3xl sm:tracking-tight">Productos</h1>
-          <p className="mt-2 flex items-center text-sm">Crea, edita y administra productos de venta, gestiona toda su información.</p>
+          <h1 className="text-2xl font-bold sm:truncate sm:text-3xl sm:tracking-tight text-black">Productos</h1>
+          <p className="mt-2 flex items-center text-sm text-gray-700">Crea, edita y administra productos de venta, gestiona toda su información.</p>
         </div>
         
         {/* Botones a la derecha */}
