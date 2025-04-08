@@ -95,6 +95,7 @@ export default function ProductPage() {
   const [selectedColor, setSelectedColor] = useState<ColorOption>(product.colors[0])
   const [selectedSize, setSelectedSize] = useState<SizeOption>(product.sizes[2])
 
+
   return (
     <div className="bg-white p-6">
       <div className="pt-6">
@@ -136,7 +137,7 @@ export default function ProductPage() {
           <div className="flex space-x-2 mt-2">
             {product.sizes.map((size) => (
               <button key={size.name} className={`px-3 py-1 border rounded-md ${size.inStock ? 'bg-gray-200' : 'bg-gray-400 cursor-not-allowed'}`} disabled={!size.inStock} onClick={() => setSelectedSize(size)}>
-                {size.name}
+                {selectedSize.name}
               </button>
             ))}
           </div>
